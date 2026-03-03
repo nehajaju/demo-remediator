@@ -1,27 +1,27 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginx-copy
+  name: nginx-copy-new
   labels:
-    app: nginx-copy
+    app: nginx-copy-new
   annotations:
     container.apparmor.security.beta.kubernetes.io/nginx: unconfined
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: nginx-copy
+      app: nginx-copy-new
   template:
     metadata:
       labels:
-        app: nginx-copy
+        app: nginx-copy-new
     spec:
       volumes:
       - name: host-vol
         hostPath:
           path: /etc
       containers:
-      - name: nginx-copy
+      - name: nginx-copy-new
         image: nginx:latest
         ports:
         - containerPort: 80
