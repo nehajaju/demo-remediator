@@ -1,9 +1,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginx-new
+  name: nginx-new-test
   labels:
-    app: nginx-new
+    app: nginx-new-test
   annotations:
     container.apparmor.security.beta.kubernetes.io/nginx: unconfined
 spec:
